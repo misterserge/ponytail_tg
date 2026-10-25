@@ -1,0 +1,14 @@
+.git
+node_modules
+**/node_modules
+.env
+.env.*
+**/.secrets
+__pycache__
+**/__pycache__
+.DS_Store
+.claude/settings.local.json
+.promptfoo
+benchmarks/output*
+benchmarks/agentic/runs
+benchmarks/agentic/fixtures
