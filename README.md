@@ -1,225 +1,201 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
-    <img src="assets/logo.png" width="220" alt="Ponytail, the lazy senior dev">
-  </picture>
-</p>
+# Ponytail TG — моя памятка
 
-<h1 align="center">Ponytail</h1>
+Мой Telegram-бот для задач по коду. Он передаёт сообщения отдельному Codex-агенту
+в Docker и добавляет правила Ponytail в режиме **full**: использовать существующий
+код, делать минимальные достаточные изменения и проверять важную логику.
 
-<p align="center">
-  <em>He says nothing. He writes one line. It works.</em>
-</p>
+Репозиторий: [misterserge/ponytail_tg](https://github.com/misterserge/ponytail_tg).
+Основа: [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail), лицензия MIT.
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/50668?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-50668" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/50668" alt="DietrichGebert%2Fponytail | Trendshift" width="250" height="55"/></a>
-</p>
+## Что запущено
 
-<p align="center">
-  <img src="https://img.shields.io/github/stars/DietrichGebert/ponytail?style=flat-square&color=111111&label=stars" alt="Stars">
-  <img src="https://img.shields.io/github/v/release/DietrichGebert/ponytail?style=flat-square&color=111111&label=release" alt="Release">
-  <img src="https://img.shields.io/npm/v/@dietrichgebert/ponytail?style=flat-square&color=111111&label=npm" alt="npm">
-  <img src="https://img.shields.io/badge/works%20with-20%20agents-111111?style=flat-square" alt="Works with 20 agents">
-  <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license">
-</p>
+- `telegram-bot` — принимает сообщения из Telegram и отправляет ответы.
+- `agent` — выполняет задачи через Codex CLI внутри своего контейнера.
 
-<p align="center">
-  <a href="https://ponytail.dev/stories"><img src="assets/stories-banner.png" alt="Using Ponytail at work? Tell us your story" width="760"></a>
-</p>
+Бот принимает задачи только от моего числового Telegram ID в личном чате.
+`/whoami` доступна и без настроенного владельца: она сообщает только ID отправителя.
+Токен Telegram доступен боту, а учётные данные Codex — агенту.
+Порты на компьютере не публикуются.
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/50668" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/50668/daily" alt="DietrichGebert/ponytail | Trendshift" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/50668" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/50668/weekly" alt="DietrichGebert/ponytail | Trendshift" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/50668?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-50668" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/50668/monthly?language=JavaScript" alt="DietrichGebert%2Fponytail | Trendshift monthly ranking" width="250" height="55"/></a>
-</p>
+## Как пользоваться в Telegram
 
-<p align="center">
-  <img src="assets/v5/hero.jpg" width="880" alt="Ponytail 5, rebuilt from the ground up: -53% code, -41% time, -26% cost, -45% tokens. And yet 98% of risky logic ships with a test, without Ponytail 68%.">
-</p>
+| Что отправить | Что произойдёт |
+|---|---|
+| Обычное сообщение | Агент выполнит задачу |
+| `/task <задача>` | То же самое, явной командой |
+| `/status` | Покажет настроенный вход Codex и текущую задачу |
+| `/review [уточнение]` | Проверит изменения; инструкция запрещает правки |
+| `/audit [область]` | Проверит проект; инструкция запрещает правки |
+| `/cancel` | Прервёт текущую задачу |
+| `/whoami` | Покажет мой Telegram ID |
+| `/start` или `/help` | Покажет справку |
 
-<p align="center">
-  <strong>Ponytail 5: rebuilt from the ground up.</strong><br>
-  <strong>-53% code &middot; -41% time &middot; -26% cost &middot; -45% tokens</strong><br>
-  <strong>And yet: 98% of risky logic ships with a test.</strong> Without Ponytail: 68%.<br>
-  <sub>Benchmarked in Claude Code, the same agent with and without the skill: 39 tasks including a real FastAPI + React repo, Opus 5.5, 5 runs each. <a href="#numbers">Details</a>.</sub>
-</p>
+Примеры:
 
-<p align="center">
-  <sub><a href="i18n/README.es.md">Español</a> &middot; <a href="i18n/README.ko.md">한국어</a> &middot; <a href="i18n/README.zh-CN.md">简体中文</a> &middot; <a href="i18n/README.ja.md">日本語</a></sub>
-</p>
-
----
-
-<p align="center">
-  <a href="https://ponytail.dev/soon"><img src="assets/waitlist-banner.png" alt="Something's coming, join the waitlist" width="760"></a>
-</p>
-
-## Already built with Ponytail
-
-<a href="https://theretriever.app">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/retriever-logo-dark.svg">
-    <img src="assets/retriever-logo-light.svg" height="128" alt="Retriever">
-  </picture>
-</a>
-
----
-
-You know him. Long ponytail. Oval glasses. Has been at the company longer than the version control. You show him fifty lines; he looks at them, says nothing, and replaces them with one.
-
-Ponytail puts him inside your AI agent.
-
-## Numbers
-
-<p align="center">
-  <img src="assets/v5/chart.png" width="880" alt="Share of the no-skill baseline. Lines of code: Ponytail v4.13 52%, Ponytail 5 47%. Output tokens: 57% and 55%. Cost: 84% and 74%. Time: 62% and 59%.">
-</p>
-
-<p align="center">
-  <img src="assets/v5/tests.png" width="880" alt="Half the code, and yet better: 98% of risky logic ships with a test (no skill 68%); the agent's own tests catch 66% of injected bugs (no skill 46%).">
-</p>
-
-Two things the chart does not show: in a blind comparison, Ponytail 5's replies beat the previous Ponytail's 110 to 67. And on the six security tasks (SQL injection, path traversal, forged tokens, rate limiting, malformed CSV rows, caching) it passed all 30 runs: less code, no less safe. Method, per-task tables and limits: [benchmarks/results/2026-10-07-agentic.md](benchmarks/results/2026-10-07-agentic.md).
-
-**The rule was never "fewest tokens."** It is: write only what the task needs, and never cut validation, error handling, security, or accessibility. The code ends up small because it is necessary, not golfed. Lower cost and latency are a side effect.
-
-## Before / after
-
-<p align="center">
-  <img src="assets/v5/beforeafter.png" width="880" alt="Add a date picker to the frontend. No skill: 335 lines, a calendar and a date picker built by hand. Ponytail 5: one 10-line file that reuses the repo's Input with type date, so the browser brings the calendar.">
-</p>
-
-You ask for a date picker. Without Ponytail, the agent installs a date picker library or builds a whole calendar by hand: 335 lines. Ponytail 5 first looks at what is already there: the repo has an `Input` component, and every browser has a date picker. It puts the two together. 10 lines.
-
-More survivors in [examples/](examples/).
-
-## The review, rebuilt
-
-<p align="center">
-  <img src="assets/v5/review.png" width="880" alt="The review, rebuilt. A real /ponytail-review finding from the benchmark: the change renamed a field, and an untouched file, src/routes/feed.js, now crashes. Must fix: the Atom feed now crashes on every request, with what this is, the problem, the fix, and what happens if we skip it. 100% of planted problems found, no skill 87%. 100% of problems outside the diff found, no skill 78%.">
-</p>
-
-`/ponytail-review` used to look only for code to cut. Now it reviews like the senior dev who gets paged when it breaks: it reads the code your change touches, not just the diff, and checks bugs, security, real load, missing tests, speed, and what to cut. Each finding says what the code does, what goes wrong, how to fix it, and what happens if you don't.
-
-## The audit, rebuilt
-
-<p align="center">
-  <img src="assets/v5/audit.png" width="880" alt="Your whole repo, ranked. Fix this first. A real /ponytail-audit from the benchmark on a warehouse stock repo: 1 must fix, office batches with 1,200 fail completely; 2 must fix, the import silently skips bad rows; 3 must fix, a mistyped SKU in an office batch is silently ignored; 4 should fix, the risky code paths have no tests; 5 nice to have, the API crashes on a body that isn't an object. Verdict: fix 1 first.">
-</p>
-
-`/ponytail-audit` runs the same checks on the whole repo. It maps the code first: entry points, how data moves, what load the project expects. Then it ranks what it finds and tells you what to fix first. The old audit only listed what to delete.
-
-## New in 5.3: the band
-
-<p align="center">
-  <img src="assets/band/band.png" width="880" alt="The ponytail band in Claude Code, above the prompt. Detail mode: cost $23.80, last turn $1.14, average $0.72 per turn; 56.7M tokens, 168k output, 33 turns; agent time 52m 14s; reuse 71%, 5 used, 2 new; tests passed after the last change. Compact mode shows the same in one line.">
-</p>
-
-In Claude Code, ponytail now shows a band above the prompt: what the current task costs, how many tokens and how much agent time it used, how often it reused existing code instead of writing new code, and whether the tests passed after the last change. Its buttons switch the level, run `/ponytail-review` or `/ponytail-audit`, copy the task as Markdown, and fold the band into one line. Don't want it? `/ponytail band` hides it, the same command brings it back. Needs Claude Code 2.1.290 or later, in the terminal or the desktop app. It does not show in the VS Code chat panel, cloud sessions or `claude -p`.
-
-<p align="center">
-  <img src="assets/band/board.png" width="880" alt="The ponytail board, a local page: 61 sessions, 20h 13m agent time, $285.30 and 492.5M tokens in the last 30 days; agent time per project over time; the latest sessions with their tests; active days and streak.">
-</p>
-
-**Board** opens a local page with every task across your projects: cost, agent time and tokens over time, every session with its tests, and the days you worked. By default, everything stays on your machine, in `~/.config/ponytail/band/`. `/ponytail band import` adds your past Claude Code sessions to it, with their cost, agent time and tokens.
-
-## How it works
-
-<p align="center">
-  <img src="assets/v5/ladder.png" width="880" alt="Before writing code, stop at the first rung that holds: 1 does this need to exist, 2 already in this codebase, 3 does the standard library do it, 4 a native platform feature, 5 an installed dependency, 6 can it be one line, 7 only then the minimum that works, plus one small test if it has logic.">
-</p>
-
-The ladder runs *after* it understands the problem, not instead of it: it reads the code the change touches and traces the real flow before picking a rung. Lazy about the solution, never about reading.
-
-Lazy, not negligent: trust-boundary validation, data-loss handling, security, and accessibility are never on the chopping block.
-
-Logic with a branch, a loop, a parser, money or security leaves one small test behind. Every reply ends with what was skipped or not checked and any risk you should know.
-
-## The prompt
-
-Ponytail is one prompt: [`skills/ponytail/SKILL.md`](skills/ponytail/SKILL.md). The compact version, for agents that read a rules file, is [`AGENTS.md`](AGENTS.md). Everything else in this repo loads that prompt into different agents.
-
-## Install
-
-**Claude Code**, as two separate prompts:
-
-```
-/plugin marketplace add DietrichGebert/ponytail
-```
-```
-/plugin install ponytail@ponytail
+```text
+Объясни структуру проекта и предложи одно небольшое улучшение.
+/task Исправь ошибку в обработке пустого сообщения и добавь тест.
+/review Проверь обработку повторных сообщений и отмену задачи.
 ```
 
-**Codex:**
+Одновременно выполняется одна задача. Каждое новое сообщение-задача начинает
+новый AI-диалог: предыдущая переписка не передаётся, но файлы остаются.
+Это отдельный агент, он не получает историю моего чата в приложении ChatGPT.
 
-```bash
-codex plugin marketplace add DietrichGebert/ponytail
-codex plugin add ponytail@ponytail
+## Ежедневные команды
+
+Команды выполняются в папке проекта. На этом ноутбуке:
+
+```sh
+cd /Users/mrserg/Documents/ChatGPT/ponytail
 ```
 
-Then open `/hooks` in Codex, trust its two lifecycle hooks, and start a new thread.
+Запустить или собрать после изменения кода бота:
 
-**Any other agent:** copy [`AGENTS.md`](AGENTS.md) into your project, or ask your agent to install [`skills/ponytail/SKILL.md`](skills/ponytail/SKILL.md) as a skill. Step by step for Copilot, Cursor, OpenCode, Gemini and the rest: **[INSTALL.md](INSTALL.md)**.
+```sh
+docker compose -f compose.telegram.yaml up -d --build
+```
 
-That was it. He'd be proud. He won't say it.
+Посмотреть состояние и логи:
 
-Active every session, with a handful of commands (see [Commands](#commands)). `/ponytail ultra` exists for when the codebase has wronged you personally. Startup and mode-change text shows the current mode.
+```sh
+docker compose -f compose.telegram.yaml ps
+docker compose -f compose.telegram.yaml logs --tail 30
+```
 
-Only install ponytail from `DietrichGebert/ponytail` on GitHub or `@dietrichgebert/ponytail` on npm. It never ships `.exe` or `.dll` files; a copy that does is not mine.
+Остановить, сохранив данные:
 
-## Commands
+```sh
+docker compose -f compose.telegram.yaml down
+```
 
-| Command | What it does |
-|---------|--------------|
-| `/ponytail [lite \| full \| ultra \| off]` | Set the intensity, or turn it off. No argument switches ponytail on at the default level if it is off, and otherwise reports the current level. |
-| `/ponytail band [on \| off]` | Claude Code only: hide or show the band above the prompt. No argument switches it. The level stays. |
-| `/ponytail band import` | Claude Code only: add your past Claude Code sessions to the board, with their cost, agent time and tokens. |
-| `/ponytail-review` | Review the current diff like the senior dev who gets paged when it breaks: bugs, security, real load, risky code without a test, slow paths, and what to cut. Each finding says what the code does, what goes wrong, how to fix it, and what happens if you don't. Name a target in plain words to narrow or widen it: `uncommitted`, `staged`, `branch`, or a PR link. |
-| `/ponytail-audit` | The same check for the whole repo, most important first. |
-| `/ponytail-debt` | Harvest the `shortcut:` comments you've deferred into a ledger, so "later" doesn't become "never". |
-| `/ponytail-gain` | Show the measured impact scoreboard (less code, less cost, more speed) from the benchmark. |
-| `/ponytail-help` | Quick reference for the commands above. |
+Для Telegram нужен именно `compose.telegram.yaml`.
+Обычный `compose.yaml` запускает отдельную среду для проверок исходного Ponytail.
 
-Commands need a skill-capable host (Claude Code, Codex, Devin CLI, OpenCode, Gemini, Antigravity CLI, pi, Hermes Agent, Qoder, Grok Build). In Codex CLI and the IDE extension they're skills under the plugin's namespace; invoke with `$ponytail:ponytail-review`. Cursor with the [hooks](INSTALL.md#cursor) gets `/ponytail` level switching only, typed as a plain message. The instruction-only adapters (Cursor's rule file, Windsurf, Cline, Copilot, Kiro, Antigravity's `AGENTS.md` fallback) load the always-on ruleset without the commands.
+## Как поднять на другом компьютере
 
-## FAQ
+Нужны Docker с Compose и Git. Устанавливать Codex или Ponytail в систему не нужно.
 
-**Does it need a config file?**
-No. An optional `~/.config/ponytail/config.json` or `PONYTAIL_DEFAULT_MODE` env var can set the default level, but nothing is required.
+```sh
+git clone https://github.com/misterserge/ponytail_tg.git
+cd ponytail_tg
+docker run --rm -v "$PWD/telegram:/setup" -w /setup node:22-bookworm-slim node setup.mjs
+```
 
-**Why does it write `shortcut:` comments?**
-They mark a deliberate shortcut and when to revisit it, and `/ponytail-debt` collects them into a ledger. Want another word, or none? Say so in your project's `CLAUDE.md` or `AGENTS.md`, then run `/ponytail-debt <your word>`.
+Скрипт создаст локальную папку `telegram/.secrets/`. Существующие настройки
+он не перезаписывает. Эти файлы не входят в Git и Docker-образы: на другом
+компьютере их нужно заполнить заново.
 
-**What if I really need the 120-line cache class?**
-You don't. Insist anyway and he'll build it. Slowly. Correctly. While looking at you.
+В `telegram/.secrets/telegram.json` указать токен BotFather и мой Telegram ID:
 
-**Does it scale?**
-The code you never wrote scales infinitely. Zero bugs, zero CVEs, 100% uptime since forever.
+```json
+{
+  "token": "ТОКЕН_ИЗ_BOTFATHER",
+  "ownerId": "МОЙ_ЧИСЛОВОЙ_TELEGRAM_ID"
+}
+```
 
-**Why "ponytail"?**
-You know exactly why.
+Если ID неизвестен, оставить `ownerId` пустой строкой, запустить контейнеры
+и отправить боту `/whoami`. Затем записать полученное число строкой в `ownerId`.
+Это ID моего аккаунта, не ID бота и не `@username`.
 
-## Sponsors
+Запустить сервисы:
 
-<p align="center">
-  <a href="https://greenpt.com/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/logo-greenpt-dark.svg">
-      <img src="assets/logo-greenpt.svg" width="260" alt="GreenPT">
-    </picture>
-  </a>
-</p>
+```sh
+docker compose -f compose.telegram.yaml up -d --build
+```
 
-## License
+Создать файл для OpenAI API-ключа:
 
-[MIT](LICENSE). The shortest license that works.
+```sh
+touch telegram/.secrets/openai_api_key
+chmod 600 telegram/.secrets/openai_api_key
+```
 
-## Star History
+Открыть этот файл в редакторе и вставить только ключ. Затем передать его в Codex:
 
-<a href="https://www.star-history.com/dietrichgebert/ponytail#history">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=DietrichGebert/ponytail&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=DietrichGebert/ponytail&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=DietrichGebert/ponytail&type=Date" />
- </picture>
-</a>
+```sh
+docker compose -f compose.telegram.yaml exec -T agent codex login --with-api-key < telegram/.secrets/openai_api_key
+```
+
+Проверить сохранённый вход:
+
+```sh
+docker compose -f compose.telegram.yaml exec -T agent codex login status
+```
+
+`login status` и `/status` показывают наличие настроенного входа. Действительность
+ключа, доступ к модели и квота проверяются при настоящем AI-запросе.
+Использование API оплачивается отдельно от подписки ChatGPT.
+Ключ не нужно вставлять в чат, исходники или саму команду терминала.
+
+После изменения токена или `ownerId` пересоздать контейнер бота, чтобы он точно
+получил актуальный secret-файл:
+
+```sh
+docker compose -f compose.telegram.yaml up -d --force-recreate telegram-bot
+```
+
+Не запускать две копии бота с одним Telegram-токеном одновременно.
+Если для него уже настроен webhook, сначала отключить прежнюю интеграцию:
+этот бот использует long polling и не удаляет чужие webhook автоматически.
+
+## Где мои файлы и результаты
+
+Агент работает в `/workspace` **внутри Docker**. При первом создании рабочего
+тома туда копируется снимок проекта с отдельным Git-репозиторием.
+Правки агента сохраняются в томе и не меняют исходники на компьютере.
+Пересборка образа не обновляет уже существующую рабочую копию в этом томе.
+
+Посмотреть изменения:
+
+```sh
+docker compose -f compose.telegram.yaml exec agent git -C /workspace status --short
+docker compose -f compose.telegram.yaml exec agent git -C /workspace diff
+```
+
+Скопировать рабочую папку из контейнера на компьютер, выбрав свободную папку:
+
+```sh
+docker compose -f compose.telegram.yaml cp agent:/workspace /tmp/ponytail-agent-export
+```
+
+| Docker-том | Что хранит |
+|---|---|
+| `ponytail-telegram_agent_workspace` | Рабочая копия проекта и правки агента |
+| `ponytail-telegram_agent_auth` | Сохранённый вход Codex |
+| `ponytail-telegram_agent_data` | Состояния задач и результаты |
+| `ponytail-telegram_bot_data` | Позиция обработки сообщений и доставка ответов |
+
+Обычный `down` сохраняет тома. **`down -v` удалит рабочие файлы, результаты
+и авторизацию.** Резервная копия репозитория на GitHub не включает Docker-тома
+и локальную папку секретов.
+
+## Что важно помнить
+
+- `/cancel` останавливает выполнение, но не откатывает уже сделанные правки.
+- Таймаут задачи — 15 минут. После перезапуска прерванная задача сама не повторяется.
+- Длинные ответы разбиваются на сообщения; текст свыше 32 000 символов сокращается.
+- Сетевая ошибка может привести к повторной доставке ответа; повтор того же
+  Telegram update не должен запускать AI-задачу заново.
+- История результатов хранится локально без автоматической очистки.
+- Агент имеет доступ к сети и своим учётным данным Codex. Команды выполняются
+  без интерактивных подтверждений; граница изоляции — Docker. Не подключать к
+  агенту личные папки, дополнительные секреты или Docker socket.
+
+## Если что-то не работает
+
+- **«Нужен вход в контейнере»** — выполнить `codex login --with-api-key`, как выше.
+- **`unhealthy` у бота** — проверить токен, доступ к Telegram и логи.
+- **`ownerId должен содержать числовой Telegram ID`** — указать число без `@`.
+- **Сервисы healthy, но AI не отвечает** — проверить авторизацию, доступ к модели
+  и квоту API. Healthcheck агента проверяет процесс, а не возможность AI-запроса.
+- **Бот занят** — дождаться ответа или отправить `/cancel`.
+
+Проверки кода:
+
+```sh
+docker compose -f compose.telegram.yaml exec -T -w /workspace agent npm test
+```
+
+Более подробная техническая инструкция: [telegram/README.md](telegram/README.md).

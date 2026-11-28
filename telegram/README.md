@@ -1,6 +1,6 @@
 # Telegram + Ponytail + Codex
 
-Локальная ветка `codex/telegram-bot`. Отдельный Docker Compose-проект
+Личная сборка `misterserge/ponytail_tg`, основная ветка `main`. Отдельный Docker Compose-проект
 `ponytail-telegram` состоит из двух сервисов:
 
 - `telegram-bot` принимает личные сообщения через Telegram long polling.
